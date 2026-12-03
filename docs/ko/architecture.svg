@@ -11,10 +11,10 @@
     <style>
       text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #0f172a; }
       .mono { font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 600; }
-      .sub { font-size: 11.5px; fill: #475569; }
+      .sub { font-size: 12.5px; fill: #475569; }
       .title { font-size: 20px; font-weight: 700; }
       .grp { font-size: 14px; font-weight: 700; }
-      .lbl { font-size: 11.5px; fill: #1e3a8a; }
+      .lbl { font-size: 12.5px; fill: #1e3a8a; }
       .box { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
       .ext { fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 5 4; }
       .data { fill: #fefce8; stroke: #a16207; stroke-width: 1.3; }
@@ -28,7 +28,7 @@
   <text x="30" y="38" class="title">Pretext 아키텍처 — 준비(prepare)와 배치(layout)의 분리</text>
 
   <!-- App -->
-  <rect x="390" y="62" width="220" height="46" rx="8" class="ext"/>
+  <rect x="360" y="62" width="280" height="46" rx="8" class="ext"/>
   <text x="500" y="84" text-anchor="middle" font-size="14" font-weight="700">앱 코드</text>
   <text x="500" y="100" text-anchor="middle" class="sub">가상화 목록 · 사용자 레이아웃 · Canvas/SVG</text>
 
