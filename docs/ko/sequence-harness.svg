@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 838" width="1070" height="838" role="img" aria-labelledby="t d">
+  <title id="t">시퀀스 ② 하네스 검증</title>
+  <desc id="d">고정된 브라우저 빌드가 그린 줄을 기록하고, 같은 브라우저 안에서 Pretext의 예측을 기록과 대조한다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.5"/></marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #0f172a; }
+      .mono { font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; }
+      .pname { font-size: 13px; font-weight: 700; }
+      .psub { font-size: 11px; fill: #475569; }
+      .msg { font-size: 12px; }
+      .ret { font-size: 12px; fill: #475569; }
+      .frame { font-size: 12px; font-weight: 700; fill: #1e3a8a; }
+      .note { font-size: 11.5px; fill: #713f12; }
+      .life { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .call { stroke: #334155; stroke-width: 1.4; fill: none; }
+      .back { stroke: #64748b; stroke-width: 1.3; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect width="1070" height="838" fill="#ffffff"/>
+  <text x="24" y="36" class="title">시퀀스 ② 하네스 검증</text>
+  <line x1="100" y1="104" x2="100" y2="798" class="life"/>
+  <rect x="15.0" y="58" width="170" height="46" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="100" y="78" text-anchor="middle" class="pname">개발자</text>
+  <text x="100" y="95" text-anchor="middle" class="psub">CLI</text>
+  <line x1="300" y1="104" x2="300" y2="798" class="life"/>
+  <rect x="215.0" y="58" width="170" height="46" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="300" y="78" text-anchor="middle" class="pname">harness/cli.ts</text>
+  <text x="300" y="95" text-anchor="middle" class="psub">record · check · gate</text>
+  <line x1="520" y1="104" x2="520" y2="798" class="life"/>
+  <rect x="435.0" y="58" width="170" height="46" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="520" y="78" text-anchor="middle" class="pname">고정 브라우저</text>
+  <text x="520" y="95" text-anchor="middle" class="psub">Chrome · Firefox · webkit-host</text>
+  <line x1="740" y1="104" x2="740" y2="798" class="life"/>
+  <rect x="655.0" y="58" width="170" height="46" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="740" y="78" text-anchor="middle" class="pname">Pretext 빌드</text>
+  <text x="740" y="95" text-anchor="middle" class="psub">페이지 안에서 실행</text>
+  <line x1="960" y1="104" x2="960" y2="798" class="life"/>
+  <rect x="875.0" y="58" width="170" height="46" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="960" y="78" text-anchor="middle" class="pname">기록 저장소</text>
+  <text x="960" y="95" text-anchor="middle" class="psub">harness/recordings (git)</text>
+  <rect x="30" y="124" width="1020" height="146" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+  <path d="M30,124 h34.0 v14 l-8,8 h-26.0 z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="36" y="140" class="frame">기록</text>
+  <rect x="30" y="286" width="1020" height="316" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+  <path d="M30,286 h70.0 v14 l-8,8 h-62.0 z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="36" y="302" class="frame">예측과 채점</text>
+  <rect x="30" y="618" width="1020" height="152" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+  <path d="M30,618 h52.0 v14 l-8,8 h-44.0 z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="36" y="634" class="frame">병합 전</text>
+  <line x1="100" y1="150" x2="298" y2="150" class="call" marker-end="url(#a)"/>
+  <text x="200.0" y="144" text-anchor="middle" class="msg">bun harness record --only-new</text>
+  <line x1="300" y1="184" x2="518" y2="184" class="call" marker-end="url(#a)"/>
+  <text x="410.0" y="178" text-anchor="middle" class="msg">새 문서에 사례(문단 × 너비) 렌더</text>
+  <line x1="520" y1="214" x2="302" y2="214" class="back" marker-end="url(#o)"/>
+  <text x="410.0" y="208" text-anchor="middle" class="ret">브라우저가 그린 줄</text>
+  <line x1="300" y1="248" x2="958" y2="248" class="call" marker-end="url(#a)"/>
+  <text x="630.0" y="242" text-anchor="middle" class="msg">기록 저장 (정순 · 역순)</text>
+  <line x1="100" y1="312" x2="298" y2="312" class="call" marker-end="url(#a)"/>
+  <text x="200.0" y="306" text-anchor="middle" class="msg">bun harness check</text>
+  <line x1="300" y1="346" x2="518" y2="346" class="call" marker-end="url(#a)"/>
+  <text x="410.0" y="340" text-anchor="middle" class="msg">사례 문서 열기</text>
+  <line x1="520" y1="380" x2="738" y2="380" class="call" marker-end="url(#a)"/>
+  <text x="630.0" y="374" text-anchor="middle" class="msg">prepare() · layout() · 줄 API</text>
+  <line x1="740" y1="410" x2="522" y2="410" class="back" marker-end="url(#o)"/>
+  <text x="630.0" y="404" text-anchor="middle" class="ret">예측한 줄 · 너비</text>
+  <line x1="520" y1="440" x2="302" y2="440" class="back" marker-end="url(#o)"/>
+  <text x="410.0" y="434" text-anchor="middle" class="ret">예측</text>
+  <line x1="300" y1="474" x2="958" y2="474" class="call" marker-end="url(#a)"/>
+  <text x="630.0" y="468" text-anchor="middle" class="msg">기록 읽기</text>
+  <line x1="960" y1="504" x2="302" y2="504" class="back" marker-end="url(#o)"/>
+  <text x="630.0" y="498" text-anchor="middle" class="ret">기록된 줄</text>
+  <path d="M300,524 h34 v20 h-32" class="call" marker-end="url(#a)"/>
+  <text x="342" y="538" class="msg">채점</text>
+  <line x1="300" y1="580" x2="102" y2="580" class="back" marker-end="url(#o)"/>
+  <text x="200.0" y="574" text-anchor="middle" class="ret">pass · count · breaks · error</text>
+  <line x1="100" y1="644" x2="298" y2="644" class="call" marker-end="url(#a)"/>
+  <text x="200.0" y="638" text-anchor="middle" class="msg">bun harness gate</text>
+  <path d="M300,664 h34 v20 h-32" class="call" marker-end="url(#a)"/>
+  <text x="342" y="678" class="msg">check + 역순 예측 + 1,000 사례 재기록</text>
+  <path d="M300,698 h34 v20 h-32" class="call" marker-end="url(#a)"/>
+  <text x="342" y="712" class="msg">오프라인 불변식 · 새 실패의 단독 기록·귀속</text>
+  <line x1="300" y1="748" x2="102" y2="748" class="back" marker-end="url(#o)"/>
+  <text x="200.0" y="742" text-anchor="middle" class="ret">차단 여부</text>
+  <path d="M620,520 h390 l10,10 v48 h-400 z" fill="#fefce8" stroke="#a16207" stroke-width="1.2"/>
+  <text x="628" y="538" class="note">통과: 줄 수 일치 ∧ 각 줄의 첫·마지막 가시 문자가</text>
+  <text x="628" y="554" class="note">예측의 같은 번호 줄에 있음 · 모든 줄 API 합의 ·</text>
+  <text x="628" y="570" class="note">준비 이후 measureText 호출 없음</text>
+</svg>
