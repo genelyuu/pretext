@@ -205,6 +205,7 @@ H(x) = |L| \cdot h_{\text{line}}
 | `hangsSpacesPerTextFrame` | | | ✓ | 프레임별 공백 매달림 |
 
 ¹ WebKit의 값은 WebKit 자신의 레이아웃 단위이고, Blink·Gecko의 0.005는 엔진 단위에서 유도하지 않은 열린 갭이다.
+
 ² `reshaped` = `reshaped-lines`, `prefixes` = `segment-prefixes`. 그래핌 테이블의 실제 이름은 `chromium/char`, `apple/char`, `gecko/char`이다.
 
 ### 4.4 모듈 대응
@@ -212,9 +213,9 @@ H(x) = |L| \cdot h_{\text{line}}
 | 사상 | 모듈 | 이식 출처 |
 |---|---|---|
 | 공개 진입점 | `src/layout.ts`, `src/rich-inline.ts` | – |
-| $`\mathcal{A}`$: 공백·세그먼트·종류 | `src/analysis.ts` | CSS Text [4] |
-| $`B_\pi`$: Blink·WebKit 스캔 | `src/line-breaks.ts` | ICU 78.2(Chromium 152), WebKit `safari-7625.1.29.11` = Safari 27 |
-| $`B_\pi`$: Gecko 스캔 | `src/gecko-line-breaks.ts` | Firefox 156, `icu_segmenter` 2.1.2 |
+| $`\mathcal{A}`$ 분석 | `src/analysis.ts` | CSS Text [4] |
+| $`B_\pi`$ Blink·WebKit | `src/line-breaks.ts` | ICU 78.2(Chromium 152), WebKit `safari-7625.1.29.11` = Safari 27 |
+| $`B_\pi`$ Gecko | `src/gecko-line-breaks.ts` | Firefox 156, `icu_segmenter` 2.1.2 |
 | $`\gamma_\pi`$ | `src/graphemes.ts` | ICU `char.brk`, Unicode 17 |
 | $`\mathcal{M}`$ | `src/prepare.ts` (`measureAnalysis`) | – |
 | $`\mu`$, 캐시, $`\pi`$ | `src/measurement.ts` | – |
@@ -632,7 +633,7 @@ walkRichInlineLineRanges(rich, 320, range => {
 
 ### A.2 함수
 
-| 함수 | 핸들 | 반환 | 사상 |
+| 함수 | H | 반환 | 사상 |
 |---|---|---|---|
 | `prepare(text, font, opts?)` | – | `PreparedText` | $`\mathcal{P}`$ |
 | `prepareWithSegments(text, font, opts?)` | – | `PreparedTextWithSegments` | $`\mathcal{P}`$ + `segments`, `kinds`, `widths` 노출 |
@@ -649,7 +650,7 @@ walkRichInlineLineRanges(rich, 320, range => {
 | `clearCache()` | – | `void` | 공유 너비 캐시 해제 |
 | `setLocale(locale?)` | – | `void` | 이후 준비에 쓸 $`\lambda_{\text{lang}}`$. 기본값은 `<html lang>`이며, 워커에서는 명시해야 한다 |
 
-P는 `prepare()`나 `prepareWithSegments()`의 핸들, S는 `prepareWithSegments()`의 핸들, R은 `prepareRichInline()`의 핸들이다.
+H 열은 받는 핸들이다. P는 `prepare()`나 `prepareWithSegments()`의 핸들, S는 `prepareWithSegments()`의 핸들, R은 `prepareRichInline()`의 핸들이다.
 
 ### A.3 타입
 
@@ -709,12 +710,10 @@ type RichInlineFragment = {
 
 `Copyright (c) 2026 Pretext contributors`. MIT는 조건이 최소화된 허용형(permissive) 라이선스이다.
 
-| 구분 | 내용 |
-|---|---|
-| 허락&nbsp;범위 | 소프트웨어와 관련 문서를 **무상으로, 제한 없이** 다룰 권리. 사용·복제·수정·병합·게시·배포·재라이선스(sublicense)·판매를 포함하며, 소프트웨어를 받은 제3자에게도 같은 행위를 허락할 수 있다. |
-| 유일한&nbsp;조건 | 소프트웨어의 모든 사본 또는 **상당 부분**에 저작권 표시와 허락 표시를 포함할 것. |
-| 보증&nbsp;부인 | "있는 그대로(AS IS)" 제공된다. 상품성, 특정 목적 적합성, 비침해를 포함한 명시적·묵시적 보증이 없다. |
-| 책임&nbsp;제한 | 저작자와 저작권자는 계약·불법행위 등 어떤 근거로도, 소프트웨어나 그 사용으로 생긴 청구·손해·기타 책임을 지지 않는다. |
+- **허락 범위.** 소프트웨어와 관련 문서를 **무상으로, 제한 없이** 다룰 권리. 사용·복제·수정·병합·게시·배포·재라이선스(sublicense)·판매를 포함하며, 소프트웨어를 받은 제3자에게도 같은 행위를 허락할 수 있다.
+- **유일한 조건.** 소프트웨어의 모든 사본 또는 **상당 부분**에 저작권 표시와 허락 표시를 포함할 것.
+- **보증 부인.** "있는 그대로(AS IS)" 제공된다. 상품성, 특정 목적 적합성, 비침해를 포함한 명시적·묵시적 보증이 없다.
+- **책임 제한.** 저작자와 저작권자는 계약·불법행위 등 어떤 근거로도, 소프트웨어나 그 사용으로 생긴 청구·손해·기타 책임을 지지 않는다.
 
 MIT가 **요구하지 않는 것**은 다음과 같다. 파생물의 소스 공개나 같은 라이선스의 적용(카피레프트가 아니다), 수정 사실의 고지, 상업적 이용의 제한. MIT가 **명시하지 않는 것**은 특허권의 명시적 허락(Apache-2.0과 대비된다)과 상표권의 허락이다.
 
